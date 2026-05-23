@@ -12,6 +12,22 @@ const caseStudies: Array<{
   variant: CardVariant;
 }> = [
   {
+    tag: 'Process Design',
+    title: 'Code Native Design',
+    hook: 'Closing the gap between design intent and production reality by putting designers in the same codebase.',
+    link: '/case-studies/code-native-design',
+    gradient: 'bg-gradient-to-br from-teal-900 to-slate-900',
+    variant: 'code-native-design',
+  },
+  {
+    tag: 'Design Operations',
+    title: 'Product Context Layer',
+    hook: 'Making product knowledge portable, reliable, and impossible for AI tools to skip.',
+    link: '/case-studies/product-context-layer',
+    gradient: 'bg-gradient-to-br from-sky-800 to-slate-900',
+    variant: 'product-context-layer',
+  },
+  {
     tag: 'Design Systems',
     title: 'Creating an Enterprise Color Scheme',
     hook: 'Unifying two incompatible UI libraries through a shared color foundation for the entire design org.',

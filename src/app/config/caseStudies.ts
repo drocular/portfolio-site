@@ -31,6 +31,16 @@ export const caseStudies: CaseStudyConfig[] = [
     route: '/case-studies/props-master'
   },
   {
+    id: 'code-native-design',
+    title: 'Code Native Design',
+    route: '/case-studies/code-native-design'
+  },
+  {
+    id: 'product-context-layer',
+    title: 'Product Context Layer',
+    route: '/case-studies/product-context-layer'
+  },
+  {
     id: 'current-work',
     title: 'Current Work',
     route: '/current-work'
