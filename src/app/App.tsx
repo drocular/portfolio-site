@@ -6,6 +6,8 @@ import { DesignTokensCaseStudy } from './components/DesignTokensCaseStudy';
 import { HowWeAICaseStudy } from './components/HowWeAICaseStudy';
 import { TableComponentCaseStudy } from './components/TableComponentCaseStudy';
 import { PropsMasterCaseStudy } from './components/PropsMasterCaseStudy';
+import { CodeNativeDesignCaseStudy } from './components/CodeNativeDesignCaseStudy';
+import { ProductContextLayerCaseStudy } from './components/ProductContextLayerCaseStudy';
 import { CurrentWork } from './components/CurrentWork';
 import { Resume } from './components/Resume';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -29,6 +31,8 @@ function AnimatedRoutes() {
           <Route path="/case-studies/how-we-ai" element={<HowWeAICaseStudy />} />
           <Route path="/case-studies/table-component" element={<TableComponentCaseStudy />} />
           <Route path="/case-studies/props-master" element={<PropsMasterCaseStudy />} />
+          <Route path="/case-studies/code-native-design" element={<CodeNativeDesignCaseStudy />} />
+          <Route path="/case-studies/product-context-layer" element={<ProductContextLayerCaseStudy />} />
           <Route path="/current-work" element={<CurrentWork />} />
           <Route path="/resume" element={<Resume />} />
         </Routes>

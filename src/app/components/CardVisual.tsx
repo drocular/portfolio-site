@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 
 export type CardVariant =
+  | 'product-context-layer'
+  | 'code-native-design'
   | 'color-scheme'
   | 'design-tokens'
   | 'how-we-ai'
@@ -495,9 +497,243 @@ function CurrentWorkShapes({ h }: { h: boolean }) {
 }
 
 /* ════════════════════════════════════════════════════════════════════
+   7. Product Context Layer — Multiple files converging on one product
+   sky-800 → slate-900: structured context supporting a single product
+   ════════════════════════════════════════════════════════════════════ */
+function ProductContextLayerShapes({ h }: { h: boolean }) {
+  const fileW = 76;
+  const fileH = 40;
+  const prodW = 96;
+  const prodH = 58;
+  const prodX = 258;
+  const prodY = (192 - prodH) / 2; // vertically centered = 67
+
+  // Three source files, left cluster
+  const files = [
+    {
+      x: 18, y: 14,
+      lines: [{ w: 52, a: false }, { w: 38, a: true }, { w: 46, a: false }],
+    },
+    {
+      x: 14, y: 76,
+      lines: [{ w: 56, a: false }, { w: 44, a: false }, { w: 50, a: true }],
+    },
+    {
+      x: 18, y: 138,
+      lines: [{ w: 48, a: false }, { w: 40, a: true }, { w: 52, a: false }],
+    },
+  ];
+
+  const prodCenterY = prodY + prodH / 2;
+  const dashTotal = 9; // dashLen 5 + gapLen 4
+
+  return (
+    <div className="absolute inset-0">
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 380 192"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        {/* Connecting lines with marching dashes */}
+        {files.map((file, i) => (
+          <motion.line
+            key={i}
+            x1={file.x + fileW}
+            y1={file.y + fileH / 2}
+            x2={prodX}
+            y2={prodCenterY}
+            stroke="rgba(255,255,255,0.28)"
+            strokeWidth="1"
+            strokeDasharray="5 4"
+            animate={{ strokeDashoffset: [dashTotal, 0] }}
+            transition={{
+              duration: h ? 0.45 : 1.2,
+              ease: 'linear',
+              repeat: Infinity,
+              delay: i * 0.12,
+            }}
+          />
+        ))}
+
+        {/* File cards */}
+        {files.map((file, i) => (
+          <g key={i}>
+            {/* Folder tab nub */}
+            <rect
+              x={file.x + 5} y={file.y - 7}
+              width={20} height={8}
+              rx={2}
+              fill="rgba(255,255,255,0.1)"
+              stroke="rgba(255,255,255,0.18)"
+              strokeWidth="1"
+            />
+            {/* File body */}
+            <rect
+              x={file.x} y={file.y}
+              width={fileW} height={fileH}
+              rx={4}
+              fill="rgba(255,255,255,0.09)"
+              stroke="rgba(255,255,255,0.2)"
+              strokeWidth="1"
+            />
+            {/* Content lines */}
+            {file.lines.map((line, j) => (
+              <rect
+                key={j}
+                x={file.x + 8}
+                y={file.y + 9 + j * 9}
+                width={line.w}
+                height={3}
+                rx={1.5}
+                fill={line.a ? 'rgba(48,179,206,0.55)' : 'rgba(255,255,255,0.25)'}
+              />
+            ))}
+          </g>
+        ))}
+
+        {/* Product card */}
+        <motion.rect
+          x={prodX} y={prodY}
+          width={prodW} height={prodH}
+          rx={6}
+          fill="rgba(255,255,255,0.12)"
+          stroke="rgba(48,179,206,0.5)"
+          strokeWidth="1.5"
+          animate={
+            h
+              ? { stroke: 'rgba(48,179,206,0.9)', fill: 'rgba(48,179,206,0.07)' }
+              : { stroke: 'rgba(48,179,206,0.5)', fill: 'rgba(255,255,255,0.12)' }
+          }
+          transition={{ duration: 0.35 }}
+        />
+        {/* Product content lines */}
+        <rect x={prodX + 10} y={prodY + 13} width={prodW - 26} height={4} rx={2} fill="rgba(255,255,255,0.38)" />
+        <rect x={prodX + 10} y={prodY + 23} width={prodW - 34} height={3} rx={1.5} fill="rgba(48,179,206,0.65)" />
+        <rect x={prodX + 10} y={prodY + 31} width={prodW - 22} height={3} rx={1.5} fill="rgba(255,255,255,0.22)" />
+        <rect x={prodX + 10} y={prodY + 39} width={prodW - 30} height={3} rx={1.5} fill="rgba(255,255,255,0.15)" />
+        <rect x={prodX + 10} y={prodY + 47} width={prodW - 26} height={3} rx={1.5} fill="rgba(255,255,255,0.1)" />
+      </svg>
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   8. Code Native Design — Design frame → arrow → code editor
+   teal-900 → slate-900: design moving to code
+   ════════════════════════════════════════════════════════════════════ */
+function CodeNativeDesignShapes({ h }: { h: boolean }) {
+  const codeLines = [
+    { w: '90%', indent: 0 },
+    { w: '70%', indent: 8, accent: true },
+    { w: '80%', indent: 8 },
+    { w: '55%', indent: 16 },
+  ];
+
+  return (
+    <div className="absolute inset-0 flex items-center justify-center gap-4 px-8">
+
+      {/* Left: Design frame */}
+      <div
+        className="flex-shrink-0 rounded-lg overflow-hidden"
+        style={{
+          width: 108,
+          height: 84,
+          background: 'rgba(255,255,255,0.1)',
+          border: '1px solid rgba(255,255,255,0.25)',
+        }}
+      >
+        {/* Frame header */}
+        <div style={{ height: 18, borderBottom: '1px solid rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', paddingLeft: 8 }}>
+          <div style={{ width: 36, height: 6, borderRadius: 2, background: 'rgba(255,255,255,0.3)' }} />
+        </div>
+        {/* Component inside the frame */}
+        <div style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 5 }}>
+          <div style={{ height: 18, borderRadius: 4, background: 'rgba(48,179,206,0.45)', border: '1px solid rgba(48,179,206,0.55)' }} />
+          <div style={{ height: 6, borderRadius: 2, width: '75%', background: 'rgba(255,255,255,0.2)' }} />
+          <div style={{ height: 6, borderRadius: 2, width: '90%', background: 'rgba(255,255,255,0.13)' }} />
+        </div>
+      </div>
+
+      {/* Center: Arrow with traveling particle */}
+      <div className="relative flex-shrink-0" style={{ width: 64, height: 20 }}>
+        {/* Arrow shaft */}
+        <div style={{ position: 'absolute', top: '50%', left: 0, right: 14, height: 1.5, background: 'rgba(255,255,255,0.35)', transform: 'translateY(-50%)' }} />
+        {/* Arrowhead */}
+        <svg style={{ position: 'absolute', right: 0, top: '50%', transform: 'translateY(-50%)' }} width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M2 7 L12 7 M7 2 L12 7 L7 12" stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        {/* Traveling particle */}
+        <motion.div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            translateY: '-50%',
+            left: 0,
+            width: 7,
+            height: 7,
+            borderRadius: '50%',
+            background: 'rgba(48,179,206,1)',
+            boxShadow: '0 0 10px rgba(48,179,206,0.8)',
+          }}
+          animate={{ x: [0, 50] }}
+          transition={{
+            duration: h ? 0.65 : 1.6,
+            ease: 'easeIn',
+            repeat: Infinity,
+            repeatDelay: h ? 0.1 : 0.5,
+          }}
+        />
+      </div>
+
+      {/* Right: Code editor */}
+      <motion.div
+        className="flex-shrink-0 rounded-lg overflow-hidden"
+        style={{
+          width: 108,
+          height: 84,
+          background: 'rgba(0,0,0,0.3)',
+          border: '1px solid rgba(255,255,255,0.12)',
+        }}
+        animate={h ? { borderColor: 'rgba(48,179,206,0.45)' } : { borderColor: 'rgba(255,255,255,0.12)' }}
+        transition={{ duration: 0.4 }}
+      >
+        {/* Tab bar */}
+        <div style={{ height: 18, borderBottom: '1px solid rgba(255,255,255,0.08)', background: 'rgba(0,0,0,0.2)', display: 'flex', alignItems: 'center', gap: 4, paddingLeft: 8 }}>
+          {[0, 1, 2].map((i) => (
+            <div key={i} style={{ width: 6, height: 6, borderRadius: '50%', background: 'rgba(255,255,255,0.18)' }} />
+          ))}
+        </div>
+        {/* Code lines */}
+        <div style={{ padding: '8px 10px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {codeLines.map((line, i) => (
+            <motion.div
+              key={i}
+              style={{
+                marginLeft: line.indent,
+                width: line.w,
+                height: 5,
+                borderRadius: 2,
+                background: line.accent ? 'rgba(48,179,206,0.65)' : 'rgba(255,255,255,0.18)',
+                boxShadow: line.accent ? '0 0 8px rgba(48,179,206,0.3)' : undefined,
+              }}
+              animate={h && line.accent ? { opacity: [0.5, 1, 0.5] } : {}}
+              transition={h ? breathe(1.2) : settle}
+            />
+          ))}
+        </div>
+      </motion.div>
+
+    </div>
+  );
+}
+
+/* ════════════════════════════════════════════════════════════════════
    Main component
    ════════════════════════════════════════════════════════════════════ */
 const variants: Record<CardVariant, React.FC<{ h: boolean }>> = {
+  'product-context-layer': ProductContextLayerShapes,
+  'code-native-design': CodeNativeDesignShapes,
   'color-scheme': ColorSchemeShapes,
   'design-tokens': DesignTokensShapes,
   'how-we-ai': HowWeAIShapes,
